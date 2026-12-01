@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/table/alice_cheshire.gd" id="6_cheshire"]
 [ext_resource type="Script" path="res://scripts/table/alice_rabbithole.gd" id="7_hole"]
 [ext_resource type="Script" path="res://scripts/table/alice_teapot.gd" id="8_teapot"]
+[ext_resource type="Script" path="res://scripts/table/flipper.gd" id="9_flipper"]
 
 [sub_resource type="RectangleShape2D" id="Rectangle_card"]
 size = Vector2(44, 62)
@@ -163,3 +164,15 @@ script = ExtResource("8_teapot")
 
 [node name="Shape" type="CollisionShape2D" parent="Table/Teapot"]
 shape = SubResource("Circle_teapot")
+
+[node name="UpperFlipper" type="AnimatableBody2D" parent="Table"]
+position = Vector2(640, 540)
+script = ExtResource("9_flipper")
+side = 1
+length = 76.0
+base_radius = 11.0
+tip_radius = 5.5
+rest_angle_deg = 28.0
+up_angle_deg = 30.0
+color = Color(0.925, 0.886, 0.784, 1)
+rubber_color = Color(0.184, 0.498, 0.525, 1)
