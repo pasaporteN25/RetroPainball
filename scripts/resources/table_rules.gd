@@ -47,6 +47,9 @@ const DEFAULT_MESSAGES := {
 @export var skill_shot_award := 5000
 ## Segundos que dura armado el skill shot.
 @export var skill_shot_seconds := 5.0
+@export_group("Piezas nuevas")
+## Puntos de un blanco abatible (drop target).
+@export var drop_target_points := 300
 @export_group("Kernel Panic")
 @export var standup_points := 225
 ## Premio del banco de blancos (StandupBank).
