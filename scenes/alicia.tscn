@@ -11,12 +11,16 @@
 [ext_resource type="Script" path="res://scripts/table/flipper.gd" id="9_flipper"]
 [ext_resource type="Script" path="res://scripts/table/drop_target.gd" id="10_drop"]
 [ext_resource type="Script" path="res://scripts/table/kernel_bank.gd" id="11_bank"]
+[ext_resource type="Script" path="res://scripts/table/up_post.gd" id="12_post"]
 
 [sub_resource type="RectangleShape2D" id="Rectangle_card"]
 size = Vector2(44, 62)
 
 [sub_resource type="RectangleShape2D" id="Rectangle_drop"]
 size = Vector2(40, 16)
+
+[sub_resource type="CircleShape2D" id="Circle_post"]
+radius = 10.0
 
 [sub_resource type="CircleShape2D" id="Circle_size"]
 radius = 20.0
@@ -209,3 +213,12 @@ shape = SubResource("Rectangle_drop")
 [node name="DropBank" type="Node" parent="Table"]
 script = ExtResource("11_bank")
 members = Array[NodePath]([NodePath("../Drop0"), NodePath("../Drop1"), NodePath("../Drop2")])
+
+[node name="UpPost" type="StaticBody2D" parent="Table"]
+position = Vector2(336, 1300)
+script = ExtResource("12_post")
+trigger = NodePath("../DropBank")
+tint = Color(0.788, 0.635, 0.29, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Table/UpPost"]
+shape = SubResource("Circle_post")

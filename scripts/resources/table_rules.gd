@@ -50,6 +50,8 @@ const DEFAULT_MESSAGES := {
 @export_group("Piezas nuevas")
 ## Puntos de un blanco abatible (drop target).
 @export var drop_target_points := 300
+## Segundos que queda arriba el poste del centro (up-post) como premio.
+@export var up_post_seconds := 20.0
 @export_group("Kernel Panic")
 @export var standup_points := 225
 ## Premio del banco de blancos (StandupBank).
