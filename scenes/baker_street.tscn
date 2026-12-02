@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/table_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/table/baker_art.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/table/baker_rules.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/table/drop_target.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/table/kernel_bank.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/table/baker_yard.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/table/flipper.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/table/up_post.gd" id="8"]
+
+[ext_resource type="Script" path="res://scripts/table/saucer.gd" id="9"]
+
+[sub_resource type="RectangleShape2D" id="drop"]
+size = Vector2(40, 16)
+[sub_resource type="CircleShape2D" id="yard"]
+radius = 26.0
+[sub_resource type="CircleShape2D" id="post"]
+radius = 10.0
+
+[node name="BakerStreet" instance=ExtResource("1")]
+table_id = "baker_street"
+[node name="PlayfieldArt" parent="Table" index="0"]
+script = ExtResource("2")
+[node name="BumperLeft" parent="Table" index="9"]
+position = Vector2(190, 650)
+[node name="BumperRight" parent="Table" index="10"]
+position = Vector2(470, 650)
+[node name="BumperBottom" parent="Table" index="11"]
+position = Vector2(336, 730)
+
+[node name="BakerRules" type="Node" parent="Table"]
+script = ExtResource("3")
+[node name="Suspects" type="Node2D" parent="Table"]
+
+[node name="Drop0" type="StaticBody2D" parent="Table/Suspects"]
+position = Vector2(170, 500)
+script = ExtResource("4")
+label = "ADA"
+tint = Color(0.78, 0.64, 0.38, 1)
+[node name="Shape" type="CollisionShape2D" parent="Table/Suspects/Drop0"]
+shape = SubResource("drop")
+
+[node name="Drop1" type="StaticBody2D" parent="Table/Suspects"]
+position = Vector2(280, 500)
+script = ExtResource("4")
+label = "BRIGGS"
+tint = Color(0.78, 0.64, 0.38, 1)
+[node name="Shape" type="CollisionShape2D" parent="Table/Suspects/Drop1"]
+shape = SubResource("drop")
+
+[node name="Drop2" type="StaticBody2D" parent="Table/Suspects"]
+position = Vector2(390, 500)
+script = ExtResource("4")
+label = "CLARA"
+tint = Color(0.78, 0.64, 0.38, 1)
+[node name="Shape" type="CollisionShape2D" parent="Table/Suspects/Drop2"]
+shape = SubResource("drop")
+
+[node name="Drop3" type="StaticBody2D" parent="Table/Suspects"]
+position = Vector2(500, 500)
+script = ExtResource("4")
+label = "DORIAN"
+tint = Color(0.78, 0.64, 0.38, 1)
+[node name="Shape" type="CollisionShape2D" parent="Table/Suspects/Drop3"]
+shape = SubResource("drop")
+
+[node name="SuspectBank" type="Node" parent="Table"]
+script = ExtResource("5")
+members = Array[NodePath]([NodePath("../Suspects/Drop0"), NodePath("../Suspects/Drop1"), NodePath("../Suspects/Drop2"), NodePath("../Suspects/Drop3")])
+[node name="ScotlandYard" type="Area2D" parent="Table"]
+z_index = -1
+position = Vector2(336, 340)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("6")
+[node name="Shape" type="CollisionShape2D" parent="Table/ScotlandYard"]
+shape = SubResource("yard")
+[node name="ReleaseTimer" type="Timer" parent="Table/ScotlandYard"]
+one_shot = true
+[node name="UpperFlipper" type="AnimatableBody2D" parent="Table"]
+position = Vector2(640, 540)
+script = ExtResource("7")
+side = 1
+length = 76.0
+base_radius = 11.0
+tip_radius = 5.5
+rest_angle_deg = 28.0
+up_angle_deg = 30.0
+color = Color(0.9, 0.83, 0.67, 1)
+rubber_color = Color(0.55, 0.42, 0.25, 1)
+[node name="UpPost" type="StaticBody2D" parent="Table"]
+position = Vector2(336, 1300)
+script = ExtResource("8")
+trigger = NodePath("../BakerRules")
+[node name="Shape" type="CollisionShape2D" parent="Table/UpPost"]
+shape = SubResource("post")
+
+[node name="EvidenceKickout" type="Area2D" parent="Table"]
+position = Vector2(580, 450)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9")
+kick_direction = Vector2(-0.7, -0.7)

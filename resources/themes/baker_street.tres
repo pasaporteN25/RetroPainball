@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TableTheme" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/table_theme.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+table_id = "baker_street"
+display_name = "Baker Street"
+subtitle = "El expediente de 221B"
+summary = "Sospechosos  ·  Scotland Yard  ·  Persecución"
+tagline = "Descartá sospechosos y acusá al culpable"
+select_accent = Color(0.79, 0.61, 0.34, 1)
+records_accent = Color(0.79, 0.61, 0.34, 1)
+menu_accent = Color(0.79, 0.61, 0.34, 1)
+toast_accent = Color(0.79, 0.61, 0.34, 1)
+popup_font_names = PackedStringArray("serif")
+popup_color = Color(0.92, 0.88, 0.75, 1)
+popup_border_color = Color(0.79, 0.61, 0.34, 1)
+lamp_tint = Color(0.79, 0.61, 0.34, 1)

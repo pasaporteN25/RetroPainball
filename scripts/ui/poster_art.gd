@@ -3,6 +3,8 @@ extends RefCounted
 ## Pósters 8 bits del backglass de cada mesa en el selector (U-04).
 ## Cada dígito del dibujo ocupa una celda e indica el índice de su color en la paleta.
 
+const BakerCard := preload("res://scripts/ui/baker_card.gd")
+
 const GRID := Vector2i(48, 56)
 const FALLBACK := Color(0.1, 0.1, 0.14)
 
@@ -304,6 +306,9 @@ static var _cached_layers: Dictionary[String, Array] = {}
 
 ## Dibuja el póster dentro de rect. Llamalo desde _draw(); time está en segundos.
 static func draw(canvas: CanvasItem, table_id: String, rect: Rect2, time: float = 0.0) -> void:
+	if table_id == GameState.BAKER_STREET:
+		BakerCard.draw(canvas, rect)
+		return
 	if not PALETTES.has(table_id):
 		canvas.draw_rect(rect, FALLBACK)
 		return

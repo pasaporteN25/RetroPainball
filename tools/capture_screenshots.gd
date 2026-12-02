@@ -14,6 +14,7 @@ const TABLES := [
 	["04_nautilus", "res://scenes/nautilus.tscn"],
 	["05_dracula", "res://scenes/dracula.tscn"],
 	["06_alicia", "res://scenes/alicia.tscn"],
+	["07_baker_street", "res://scenes/baker_street.tscn"],
 ]
 
 var _scratch := "user://capture_%d" % OS.get_process_id()

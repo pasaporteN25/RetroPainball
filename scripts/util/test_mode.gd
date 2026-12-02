@@ -112,6 +112,12 @@ func jump_to_multiball() -> bool:
 		alice.start_tea_party()
 		GameState.say("MULTIBOLA (PRUEBAS)")
 		return true
+	var baker := table.get_node_or_null("BakerRules")
+	if baker:
+		_ensure_balls(2)
+		baker.start_pursuit()
+		GameState.say("MULTIBOLA (PRUEBAS)")
+		return true
 	var mission := table.get_node_or_null("DepthMission")
 	if mission:
 		# El jackpot de 20.000 Leguas suelta dos bolas desde el kraken si hay una sola en juego.

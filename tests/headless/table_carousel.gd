@@ -32,7 +32,7 @@ func _run() -> void:
 	change_scene_to_file(SELECT_SCENE)
 	await scene_changed
 	var selector := current_scene
-	_check(selector._machines.size() == 4 and selector._selected == 0, "cuatro mesas y Kernel Panic seleccionado")
+	_check(selector._machines.size() == 5 and selector._selected == 0, "cinco mesas y Kernel Panic seleccionado")
 	_check(not selector._continue.visible, "Continuar queda oculto sin partida")
 	_check_layout(selector)
 
@@ -67,16 +67,18 @@ func _run() -> void:
 	_check(current_scene == selector and selector._selected == 3, "el arrastre con mouse tampoco entra a la mesa")
 
 	_joy_button(JOY_BUTTON_DPAD_RIGHT)
-	_check(selector._selected == 0, "la cruceta pasa de Alicia a Kernel Panic")
+	_check(selector._selected == 4, "la cruceta pasa de Alicia a Baker Street")
+	_joy_button(JOY_BUTTON_DPAD_RIGHT)
+	_check(selector._selected == 0, "la cruceta vuelve a Kernel Panic")
 	await selector._transition.finished
 	_check_layout(selector)
 	_check(selector._machines[0].has_focus(), "Kernel Panic recibe foco después de dos cambios rápidos")
-	_click(selector._machines[3].get_global_rect().get_center())
-	_check(selector._selected == 3 and current_scene == selector, "tocar una máquina lateral la selecciona")
+	_click(selector._machines[4].get_global_rect().get_center())
+	_check(selector._selected == 4 and current_scene == selector, "tocar una máquina lateral la selecciona")
 	await selector._transition.finished
 	_joy_button(JOY_BUTTON_A)
 	await scene_changed
-	_check(current_scene.scene_file_path == "res://scenes/alicia.tscn", "confirmar con el mando abre la mesa elegida")
+	_check(current_scene.scene_file_path == "res://scenes/baker_street.tscn", "confirmar con el mando abre la mesa elegida")
 
 	change_scene_to_file(SELECT_SCENE)
 	await scene_changed

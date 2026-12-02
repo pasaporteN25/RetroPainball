@@ -28,11 +28,12 @@ func _run() -> void:
 	var table_ids: Array[String] = [state.KERNEL_PANIC, state.NAUTILUS, state.DRACULA, state.ALICIA]
 	var canvas := PosterCanvas.new()
 	canvas.table_ids.assign(table_ids)
+	canvas.table_ids.append(state.BAKER_STREET)
 	canvas.table_ids.append("mesa_inexistente")
 	root.add_child(canvas)
 	await process_frame
 	await process_frame
-	_check(canvas.drawn_ids == canvas.table_ids, "_draw() completa las cuatro mesas y el id desconocido")
+	_check(canvas.drawn_ids == canvas.table_ids, "_draw() completa las cinco mesas y el id desconocido")
 
 	canvas.time = 1.8
 	canvas.drawn_ids.clear()
