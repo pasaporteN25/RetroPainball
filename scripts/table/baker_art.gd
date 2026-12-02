@@ -21,7 +21,7 @@ func pulse_score() -> void:
 	queue_redraw()
 
 func set_ball_save_fraction(fraction: float) -> void:
-	_save_fraction = fraction
+	_save_fraction = clampf(fraction, 0.0, 1.0)
 	queue_redraw()
 
 ## Pseudoaleatorio determinista (el arte no puede cambiar de un dibujo al siguiente).

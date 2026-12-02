@@ -25,10 +25,9 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var state := root.get_node("GameState")
-	var table_ids: Array[String] = [state.KERNEL_PANIC, state.NAUTILUS, state.DRACULA, state.ALICIA]
+	var table_ids: Array[String] = [state.KERNEL_PANIC, state.NAUTILUS, state.DRACULA, state.ALICIA, state.BAKER_STREET]
 	var canvas := PosterCanvas.new()
 	canvas.table_ids.assign(table_ids)
-	canvas.table_ids.append(state.BAKER_STREET)
 	canvas.table_ids.append("mesa_inexistente")
 	root.add_child(canvas)
 	await process_frame
