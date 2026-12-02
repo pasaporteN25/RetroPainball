@@ -8,9 +8,19 @@
 [ext_resource type="Script" path="res://scripts/table/alice_cheshire.gd" id="6_cheshire"]
 [ext_resource type="Script" path="res://scripts/table/alice_rabbithole.gd" id="7_hole"]
 [ext_resource type="Script" path="res://scripts/table/alice_teapot.gd" id="8_teapot"]
+[ext_resource type="Script" path="res://scripts/table/flipper.gd" id="9_flipper"]
+[ext_resource type="Script" path="res://scripts/table/drop_target.gd" id="10_drop"]
+[ext_resource type="Script" path="res://scripts/table/kernel_bank.gd" id="11_bank"]
+[ext_resource type="Script" path="res://scripts/table/up_post.gd" id="12_post"]
 
 [sub_resource type="RectangleShape2D" id="Rectangle_card"]
 size = Vector2(44, 62)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_drop"]
+size = Vector2(40, 16)
+
+[sub_resource type="CircleShape2D" id="Circle_post"]
+radius = 10.0
 
 [sub_resource type="CircleShape2D" id="Circle_size"]
 radius = 20.0
@@ -163,3 +173,52 @@ script = ExtResource("8_teapot")
 
 [node name="Shape" type="CollisionShape2D" parent="Table/Teapot"]
 shape = SubResource("Circle_teapot")
+
+[node name="UpperFlipper" type="AnimatableBody2D" parent="Table"]
+position = Vector2(640, 540)
+script = ExtResource("9_flipper")
+side = 1
+length = 76.0
+base_radius = 11.0
+tip_radius = 5.5
+rest_angle_deg = 28.0
+up_angle_deg = 30.0
+color = Color(0.925, 0.886, 0.784, 1)
+rubber_color = Color(0.184, 0.498, 0.525, 1)
+
+[node name="Drop0" type="StaticBody2D" parent="Table"]
+position = Vector2(80, 520)
+script = ExtResource("10_drop")
+tint = Color(0.184, 0.498, 0.525, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Table/Drop0"]
+shape = SubResource("Rectangle_drop")
+
+[node name="Drop1" type="StaticBody2D" parent="Table"]
+position = Vector2(128, 520)
+script = ExtResource("10_drop")
+tint = Color(0.184, 0.498, 0.525, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Table/Drop1"]
+shape = SubResource("Rectangle_drop")
+
+[node name="Drop2" type="StaticBody2D" parent="Table"]
+position = Vector2(176, 520)
+script = ExtResource("10_drop")
+tint = Color(0.184, 0.498, 0.525, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Table/Drop2"]
+shape = SubResource("Rectangle_drop")
+
+[node name="DropBank" type="Node" parent="Table"]
+script = ExtResource("11_bank")
+members = Array[NodePath]([NodePath("../Drop0"), NodePath("../Drop1"), NodePath("../Drop2")])
+
+[node name="UpPost" type="StaticBody2D" parent="Table"]
+position = Vector2(336, 1300)
+script = ExtResource("12_post")
+trigger = NodePath("../DropBank")
+tint = Color(0.788, 0.635, 0.29, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="Table/UpPost"]
+shape = SubResource("Circle_post")

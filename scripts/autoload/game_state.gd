@@ -31,6 +31,7 @@ const KERNEL_PANIC := "kernel_panic"
 const NAUTILUS := "nautilus"
 const DRACULA := "dracula"
 const ALICIA := "alicia"
+const BAKER_STREET := "baker_street"
 const Tilt := preload("res://scripts/table/tilt.gd")
 const Records := preload("res://scripts/util/records.gd")
 const TableStats := preload("res://scripts/util/table_stats.gd")

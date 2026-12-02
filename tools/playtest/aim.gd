@@ -22,6 +22,8 @@ func _init(table: Node2D) -> void:
 		_kind = "dracula"
 	elif table.has_node("AliceRules"):
 		_kind = "alicia"
+	elif table.has_node("BakerRules"):
+		_kind = "baker"
 	for node_name in ["BumperLeft", "BumperRight", "BumperBottom"]:
 		if table.has_node(node_name):
 			_bumpers.append(table.get_node(node_name).position)
@@ -41,6 +43,8 @@ func wanted() -> Array[Dictionary]:
 			_dracula(list)
 		"alicia":
 			_alicia(list)
+		"baker":
+			_baker(list)
 	return list
 
 
@@ -115,3 +119,16 @@ func _alicia(list: Array[Dictionary]) -> void:
 			_add(list, path, 0.8)
 	if rules.cheshire_visible:
 		_add(list, "Cheshire", 1.0)
+
+
+func _baker(list: Array[Dictionary]) -> void:
+	var rules: Node = _table.get_node("BakerRules")
+	if rules.accusation_left > 0.0 or rules.pursuit:
+		_add(list, "ScotlandYard", 4.0)
+	else:
+		_add(list, "ScotlandYard", 0.5)
+	for i in 4:
+		var path := "Suspects/Drop%d" % i
+		var node := _table.get_node_or_null(path)
+		if node and not node.activated:
+			_add(list, path, 1.6)

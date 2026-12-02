@@ -22,7 +22,7 @@ func _run() -> void:
 	var title := current_scene
 	_check(title._play.text == "Tocá para jugar", "muestra Tocá para jugar")
 	_check(title._play.has_focus(), "el foco arranca en jugar")
-	_check(title._accents.size() == 4 and title._accents[1] == state.active_theme(state.NAUTILUS).select_accent, "colores de los TableTheme")
+	_check(title._accents.size() == 5 and title._accents[1] == state.active_theme(state.NAUTILUS).select_accent, "colores de los TableTheme")
 	_check(title._insert_colors[1] == state.active_theme(state.NAUTILUS).lamp_tint, "los insertos usan el color de lámpara del tema")
 	_check(title._insert_level(0, 0.0) > title._insert_level(1, 0.0)
 		and title._insert_level(1, 0.62) > title._insert_level(0, 0.62), "la luz pasa de un inserto al siguiente")

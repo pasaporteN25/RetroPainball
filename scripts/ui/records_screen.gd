@@ -4,7 +4,7 @@ extends Control
 const Arcade := preload("res://scripts/ui/arcade_style.gd")
 const BackNav := preload("res://scripts/util/back_nav.gd")
 const Records := preload("res://scripts/util/records.gd")
-const TABLE_IDS := [GameState.KERNEL_PANIC, GameState.NAUTILUS, GameState.DRACULA, GameState.ALICIA]
+const TABLE_IDS := [GameState.KERNEL_PANIC, GameState.NAUTILUS, GameState.DRACULA, GameState.ALICIA, GameState.BAKER_STREET]
 const STAT_LABELS := ["PARTIDAS", "MEJOR BOLA", "JACKPOTS"]
 const STAT_KEYS := ["games", "best_ball", "jackpots"]
 

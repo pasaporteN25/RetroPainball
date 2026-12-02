@@ -233,7 +233,7 @@ func _only_locked_balls_left() -> bool:
 	for b in _balls.get_children():
 		if b.is_queued_for_deletion():
 			continue
-		if not b.has_meta(&"dracula_locked") and not b.has_meta(&"alice_locked"):
+		if not b.has_meta(&"dracula_locked") and not b.has_meta(&"alice_locked") and not b.has_meta(&"baker_locked"):
 			return false
 		any = true
 	return any
@@ -299,6 +299,8 @@ func _on_drain(body: Node2D) -> void:
 			var rules := get_node_or_null("Table/DraculaRules")
 			if rules == null:
 				rules = get_node_or_null("Table/AliceRules")
+			if not rules:
+				rules = get_node_or_null("Table/BakerRules")
 			if rules:
 				rules.release_locked_balls.call_deferred()
 		return

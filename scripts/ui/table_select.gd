@@ -6,9 +6,9 @@ const BackNav := preload("res://scripts/util/back_nav.gd")
 const GameSave := preload("res://scripts/util/game_save.gd")
 const Arcade := preload("res://scripts/ui/arcade_style.gd")
 const PosterArt := preload("res://scripts/ui/poster_art.gd")
-const TABLE_IDS := [GameState.KERNEL_PANIC, GameState.NAUTILUS, GameState.DRACULA, GameState.ALICIA]
+const TABLE_IDS := [GameState.KERNEL_PANIC, GameState.NAUTILUS, GameState.DRACULA, GameState.ALICIA, GameState.BAKER_STREET]
 const TABLE_SCENES := [
-	"res://scenes/main.tscn", "res://scenes/nautilus.tscn", "res://scenes/dracula.tscn", "res://scenes/alicia.tscn",
+	"res://scenes/main.tscn", "res://scenes/nautilus.tscn", "res://scenes/dracula.tscn", "res://scenes/alicia.tscn", "res://scenes/baker_street.tscn",
 ]
 const INK := Color("#0a1020")
 const PANEL := Color("#17243b")

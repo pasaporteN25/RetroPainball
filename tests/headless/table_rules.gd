@@ -2,7 +2,7 @@ extends SceneTree
 ## S-03 / G-13: cada mesa tiene su TableRules válido, los valores por defecto son los de siempre y
 ## cambiar un valor del Resource cambia el puntaje o el mensaje real (Drácula y Nautilus con piezas reales).
 
-const IDS := ["kernel_panic", "nautilus", "dracula", "alicia"]
+const IDS := ["kernel_panic", "nautilus", "dracula", "alicia", "baker_street"]
 var _game: Node
 var _checks := 0
 var _errors := 0

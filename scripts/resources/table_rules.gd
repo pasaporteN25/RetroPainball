@@ -47,6 +47,11 @@ const DEFAULT_MESSAGES := {
 @export var skill_shot_award := 5000
 ## Segundos que dura armado el skill shot.
 @export var skill_shot_seconds := 5.0
+@export_group("Piezas nuevas")
+## Puntos de un blanco abatible (drop target).
+@export var drop_target_points := 300
+## Segundos que queda arriba el poste del centro (up-post) como premio.
+@export var up_post_seconds := 20.0
 @export_group("Kernel Panic")
 @export var standup_points := 225
 ## Premio del banco de blancos (StandupBank).
@@ -114,6 +119,15 @@ const DEFAULT_MESSAGES := {
 @export var teapot_points := 250
 ## Jackpot de la Tetera durante Té Loco ({award} en el mensaje).
 @export var tea_jackpot: RuleStage
+@export_group("Baker Street")
+## Tiempo para acusar al sospechoso restante y encierros para la persecución.
+@export var accusation_seconds := 30.0
+@export var baker_locks_needed := 2
+@export var baker_yard_hold_seconds := 1.0
+@export var baker_yard_exit_speed := 760.0
+@export var baker_yard_rearm_y := 700.0
+@export var baker_lock_points := 500
+@export var baker_jackpot_points := 5000
 @export_group("Piezas genéricas (G-10)")
 ## Saucer/kicker: puntos al retener la bola, segundos que la retiene y velocidad (px/s) con la que la devuelve.
 @export var saucer_points := 500
