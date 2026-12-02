@@ -44,7 +44,7 @@ func _draw() -> void:
 	draw_string(font, Vector2(154, 282), "BAKER STREET", HORIZONTAL_ALIGNMENT_CENTER, 364, 37, Color("#e9d5aa"))
 	draw_string(font, Vector2(206, 310), "EL EXPEDIENTE DE 221B", HORIZONTAL_ALIGNMENT_CENTER, 260, 16, Color("#c6a76c"))
 	draw_string(font, Vector2(226, 390), "SCOTLAND YARD", HORIZONTAL_ALIGNMENT_CENTER, 220, 15, Color("#d9c59c"))
-	draw_string(font, Vector2(490, 573), "EVIDENCIA", HORIZONTAL_ALIGNMENT_CENTER, 140, 13, Color("#c6a76c"))
+	draw_string(font, Vector2(372, 590), "EVIDENCIA", HORIZONTAL_ALIGNMENT_CENTER, 140, 13, Color("#c6a76c"))
 	if _rules and _seconds > 0:
 		draw_string(font, Vector2(200, 451), "ACUSÁ EN %d s" % _seconds, HORIZONTAL_ALIGNMENT_CENTER, 272, 22, Color("#f4d695"))
 	if _save_fraction > 0.0:
