@@ -44,7 +44,7 @@ while getopts "t:b:n:s:x:j:o:rh" opt; do
 	esac
 done
 
-[ "$tables" = "all" ] && tables="kernel_panic,nautilus,dracula,alicia"
+[ "$tables" = "all" ] && tables="kernel_panic,nautilus,dracula,alicia,baker_street"
 [ "$bots" = "all" ] && bots="novato,medio,experto,azar"
 [ -z "$out" ] && out="build/playtest/$(date +%Y-%m-%d_%H%M)"
 case "$out" in /*) abs_out="$out" ;; *) abs_out="$root/$out" ;; esac
@@ -72,7 +72,7 @@ for table in "${table_list[@]}"; do
 	done
 done
 
-printf '%s\n' "${commands[@]}" | xargs -P "$jobs" -I{} bash -c '{} 2>&1 | grep -E "^(kernel_panic|nautilus|dracula|alicia)/|SCRIPT ERROR|Parse Error" || true'
+printf '%s\n' "${commands[@]}" | xargs -P "$jobs" -I{} bash -c '{} 2>&1 | grep -E "^(kernel_panic|nautilus|dracula|alicia|baker_street)/|SCRIPT ERROR|Parse Error" || true'
 
 if [ "$report" -eq 1 ]; then
 	"$godot" --headless --path "$root" -s tools/playtest/report.gd -- "dir=$abs_out" "out=docs/playtest/$(basename "$abs_out").md"

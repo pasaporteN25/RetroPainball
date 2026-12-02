@@ -13,6 +13,7 @@ const TABLES := {
 	"nautilus": "res://scenes/nautilus.tscn",
 	"dracula": "res://scenes/dracula.tscn",
 	"alicia": "res://scenes/alicia.tscn",
+	"baker_street": "res://scenes/baker_street.tscn",
 }
 const FIELD := Vector2(720.0, 1800.0)
 const HEAT_CELL := 30.0
